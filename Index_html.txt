@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌊 Ocean Adventure: Read and Explore!</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        margin:0;
+        text-align:center;
+        background:linear-gradient(#4fc3f7,#0288d1);
+        color:white;
+    }
+
+    .container{
+        max-width:800px;
+        margin:auto;
+        padding:20px;
+    }
+
+    .card{
+        background:white;
+        color:#333;
+        border-radius:20px;
+        padding:20px;
+        margin:20px auto;
+        box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    button{
+        background:#ff9800;
+        color:white;
+        border:none;
+        padding:12px 20px;
+        margin:10px;
+        border-radius:10px;
+        cursor:pointer;
+        font-size:16px;
+    }
+
+    button:hover{
+        background:#f57c00;
+    }
+
+    .hidden{
+        display:none;
+    }
+
+    .progress{
+        width:100%;
+        background:#ddd;
+        border-radius:20px;
+        margin:15px 0;
+    }
+
+    .progress-bar{
+        width:0%;
+        height:20px;
+        background:#4caf50;
+        border-radius:20px;
+        transition:0.5s;
+    }
+
+    .animal{
+        font-size:90px;
+    }
+
+    .stars{
+        font-size:40px;
+    }
+
+    h1,h2{
+        color:#01579b;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Welcome Screen -->
+    <div id="welcome" class="card">
+        <h1>🌊 Ocean Adventure</h1>
+        <div class="animal">🐬</div>
+        <p>Welcome, Ocean Explorer!</p>
+        <p>Read the story and answer the questions.</p>
+        <button onclick="startQuiz()">Start Adventure</button>
+    </div>
+
+    <!-- Reading -->
+    <div id="reading" class="card hidden">
+        <h2>🐬 Dolly the Dolphin</h2>
+
+        <p>
+            Dolly is a dolphin. She lives in the ocean.
+            She is gray and very friendly.
+            Dolly can swim fast and jump high.
+            She likes to play with other dolphins.
+            Every day she explores the sea and looks for fish to eat.
+        </p>
+
+        <button onclick="showQuestion()">Go to Questions</button>
+    </div>
+
+    <!-- Quiz -->
+    <div id="quiz" class="card hidden">
+
+        <div class="progress">
+            <div class="progress-bar" id="bar"></div>
+        </div>
+
+        <h2 id="question"></h2>
+
+        <div id="answers"></div>
+
+        <p id="feedback"></p>
+
+    </div>
+
+    <!-- Result -->
+    <div id="result" class="card hidden">
+        <h1>🎉 Great Job!</h1>
+
+        <div class="stars" id="stars"></div>
+
+        <h2>Your Score: <span id="score"></span>/5</h2>
+
+        <p>🏆 Sea Animal Expert Badge Earned!</p>
+
+        <button onclick="location.reload()">Play Again</button>
+    </div>
+
+</div>
+
+<script>
+
+const questions = [
+{
+question:"Where does Dolly live?",
+answers:["In the forest","In the ocean","On a farm"],
+correct:1
+},
+{
+question:"What color is Dolly?",
+answers:["Gray","Blue","Green"],
+correct:0
+},
+{
+question:"What can Dolly do?",
+answers:["Fly","Run fast","Swim fast"],
+correct:2
+},
+{
+question:"Does Dolly like to play with other dolphins?",
+answers:["Yes","No","Maybe"],
+correct:0
+},
+{
+question:"What is the story mainly about?",
+answers:["A dolphin","A shark","A turtle"],
+correct:0
+}
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function startQuiz(){
+document.getElementById("welcome").classList.add("hidden");
+document.getElementById("reading").classList.remove("hidden");
+}
+
+function showQuestion(){
+document.getElementById("reading").classList.add("hidden");
+document.getElementById("quiz").classList.remove("hidden");
+loadQuestion();
+}
+
+function loadQuestion(){
+
+const q = questions[currentQuestion];
+
+document.getElementById("question").innerText = q.question;
+
+const answersDiv = document.getElementById("answers");
+answersDiv.innerHTML="";
+
+q.answers.forEach((answer,index)=>{
+let btn=document.createElement("button");
+btn.innerText=answer;
+btn.onclick=()=>checkAnswer(index);
+answersDiv.appendChild(btn);
+});
+
+document.getElementById("feedback").innerText="";
+
+document.getElementById("bar").style.width =
+((currentQuestion)/questions.length)*100 + "%";
+}
+
+function checkAnswer(selected){
+
+if(selected===questions[currentQuestion].correct){
+score++;
+document.getElementById("feedback").innerHTML=
+"⭐ Great Job, Ocean Explorer!";
+}else{
+document.getElementById("feedback").innerHTML=
+"🐠 Nice try! Keep going!";
+}
+
+setTimeout(()=>{
+
+currentQuestion++;
+
+if(currentQuestion<questions.length){
+loadQuestion();
+}else{
+showResult();
+}
+
+},1000);
+
+}
+
+function showResult(){
+
+document.getElementById("quiz").classList.add("hidden");
+document.getElementById("result").classList.remove("hidden");
+
+document.getElementById("score").innerText=score;
+
+let starDisplay="";
+
+if(score===5){
+starDisplay="⭐⭐⭐⭐⭐";
+}
+else if(score>=3){
+starDisplay="⭐⭐⭐";
+}
+else{
+starDisplay="⭐";
+}
+
+document.getElementById("stars").innerText=starDisplay;
+
+}
+
+</script>
+
+</body>
+</html>
